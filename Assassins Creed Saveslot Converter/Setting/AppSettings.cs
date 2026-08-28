@@ -8,13 +8,13 @@ namespace Assassins_Creed_Saveslot_Converter.Settings
     {
         public bool AlwaysOnTop { get; set; } = false;
         public bool RemoveAfterConversion { get; set; } = true;
+        public bool CheckForUpdatesOnStartup { get; set; } = true;
+        public bool AutoUpdate { get; set; } = false;
     }
 
     public static class AppSettingsManager
     {
-        private static readonly string SettingsDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "AC2SaveSlotConverter");
+        private static readonly string SettingsDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "JsonFiles");
 
         private static readonly string SettingsPath = Path.Combine(SettingsDir, "settings.json");
 

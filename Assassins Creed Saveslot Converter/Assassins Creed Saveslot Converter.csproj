@@ -46,6 +46,7 @@
       <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.IO.Pipelines, Version=10.0.0.11, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.IO.Pipelines.10.0.11\lib\net462\System.IO.Pipelines.dll</HintPath>
     </Reference>
@@ -95,6 +96,12 @@
     <Compile Include="Setting\AppSettings.cs" />
     <Compile Include="Setting\GameSettings.cs" />
     <Compile Include="Setting\ThemeSettings.cs" />
+    <Compile Include="Updates\GitHubRelease.cs" />
+    <Compile Include="Updates\UpdateChecker.cs" />
+    <Compile Include="Updates\UpdateInstaller.cs" />
+    <Compile Include="Updates\UpdateNotificationWindow.xaml.cs">
+      <DependentUpon>UpdateNotificationWindow.xaml</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -116,6 +123,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Themes\DarkTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Updates\UpdateNotificationWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

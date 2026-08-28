@@ -12,6 +12,8 @@
             <MenuItem Header="_Options">
                 <MenuItem x:Name="AlwaysOnTopItem" Header="Always on Top" IsCheckable="True" Click="AlwaysOnTop_Click" />
                 <MenuItem x:Name="RemoveAfterConversionItem" Header="Remove Files From List After Conversion" IsCheckable="True" Click="RemoveAfterConversion_Click" />
+                <MenuItem x:Name="CheckForUpdatesItem" Header="Check for Updates on Startup" IsCheckable="True" Click="CheckForUpdatesOnStartup_Click" />
+                <MenuItem x:Name="AutoUpdateItem" Header="Auto Update" IsCheckable="True" Click="AutoUpdate_Click" />
             </MenuItem>
             <MenuItem Header="_Themes" x:Name="ThemesMenu">
                 <MenuItem x:Name="ThemeClassic" Header="Classic" IsCheckable="True" Click="ThemeMenuItem_Click" />
@@ -24,38 +26,38 @@
                 <MenuItem x:Name="GameOrigins" Header="Origins" IsCheckable="True" IsEnabled="False" Click="GameMenuItem_Click" />
             </MenuItem>
         </Menu>
-
         <Grid Margin="10" Width="789" Background="{DynamicResource WindowBackground}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                <TextBlock Text="Target slot:" VerticalAlignment="Center" Margin="0,0,10,0"
-               Foreground="{DynamicResource WindowForeground}" />
-                <RadioButton x:Name="SlotRadio1" Content="Slot 1" GroupName="TargetSlot" IsChecked="True"
-                 VerticalAlignment="Center" Margin="0,0,10,0"
-                 Foreground="{DynamicResource WindowForeground}" />
-                <RadioButton x:Name="SlotRadio2" Content="Slot 2" GroupName="TargetSlot"
-                 VerticalAlignment="Center" Margin="0,0,10,0"
-                 Foreground="{DynamicResource WindowForeground}" />
-                <RadioButton x:Name="SlotRadio3" Content="Slot 3" GroupName="TargetSlot"
-                 VerticalAlignment="Center" Margin="0,0,20,0"
-                 Foreground="{DynamicResource WindowForeground}" />
-                <Button Content="Browse..." Width="90" Height="28" Margin="0,0,10,0" Click="BrowseButton_Click" />
-                <Button Content="Remove Selected" Width="120" Height="28" Margin="0,0,10,0" Click="RemoveSelectedButton_Click" />
-                <Button Content="Convert" Width="100" Height="28" Click="ConvertButton_Click" />
-            </StackPanel>
+            <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Target slot:" VerticalAlignment="Center" Margin="0,0,10,0"
+                           Foreground="{DynamicResource WindowForeground}" />
+                    <RadioButton x:Name="SlotRadio1" Content="Slot 1" GroupName="TargetSlot" IsChecked="True"
+                             VerticalAlignment="Center" Margin="0,0,10,0"
+                             Foreground="{DynamicResource WindowForeground}" />
+                    <RadioButton x:Name="SlotRadio2" Content="Slot 2" GroupName="TargetSlot"
+                             VerticalAlignment="Center" Margin="0,0,10,0"
+                             Foreground="{DynamicResource WindowForeground}" />
+                    <RadioButton x:Name="SlotRadio3" Content="Slot 3" GroupName="TargetSlot"
+                             VerticalAlignment="Center" Margin="0,0,20,0"
+                             Foreground="{DynamicResource WindowForeground}" />
+                    <Button Content="Browse..." Width="90" Height="28" Margin="0,0,10,0" Click="BrowseButton_Click" />
+                    <Button Content="Remove Selected" Width="120" Height="28" Margin="0,0,10,0" Click="RemoveSelectedButton_Click" />
+                    <Button Content="Convert" Width="100" Height="28" Click="ConvertButton_Click" />
+                </StackPanel>
+            </Viewbox>
 
             <ListBox x:Name="FileListBox" Grid.Row="1"
-                 AllowDrop="True"
-                 SelectionMode="Extended"
-                 DragEnter="FileListBox_DragEnter"
-                 Drop="FileListBox_Drop"
-                 Background="{DynamicResource WindowBackground}"
-                 Foreground="{DynamicResource WindowForeground}"
-                 BorderBrush="{DynamicResource WindowForeground}" />
+                     AllowDrop="True"
+                     SelectionMode="Extended"
+                     DragEnter="FileListBox_DragEnter"
+                     Drop="FileListBox_Drop"
+                     Background="{DynamicResource WindowBackground}"
+                     Foreground="{DynamicResource WindowForeground}"
+                     BorderBrush="{DynamicResource WindowForeground}" />
         </Grid>
     </DockPanel>
 </Window>

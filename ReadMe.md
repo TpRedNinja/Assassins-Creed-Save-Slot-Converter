@@ -2,7 +2,7 @@
 
 A small Windows utility for moving Assassin's Creed save files between save slots — no more being stuck with a save permanently locked to whatever slot the game originally wrote it to.
 
-Currently supports **Assassin's Creed II**. Support for other games in the series (Brotherhood/Rogue, Unity/Syndicate, Origins) is planned but not yet implemented — they're visible in the Games menu as a preview of what's coming, but disabled until their save formats are mapped out.
+Currently supports **Assassin's Creed II**. Support for other games in the series (Brotherhood through Rogue, and Origins) is planned but not yet implemented — they're visible in the Games menu as a preview of what's coming, but disabled until their save formats are mapped out.
 
 ## What this actually does
 
@@ -20,8 +20,9 @@ This was figured out through manual reverse engineering of the save format (byte
 - Optional setting to **automatically remove files from the list** once they've been converted (on by default; toggle it under Options if you'd rather they stay and show their updated slot instead)
 - **Always on Top** toggle, for keeping the window visible while alt-tabbing into the game
 - Three themes — **Classic** (light), **Dark**, and **Solarized**
+- **Check for updates on startup** and **Auto update** — both optional, both off/on per your preference under Options. Updates are pulled straight from this repo's GitHub Releases.
 
-All settings (theme, selected game, Always on Top, remove-after-conversion) persist between sessions automatically.
+All settings (theme, selected game, Always on Top, remove-after-conversion, update preferences) persist between sessions automatically.
 
 ## Usage
 
@@ -39,26 +40,16 @@ All settings (theme, selected game, Always on Top, remove-after-conversion) pers
 
 ## Settings storage
 
-The app stores its settings as JSON under:
+The app stores its settings as JSON right next to the executable, so everything stays self-contained and portable:
 
 ```
-%AppData%\AC2SaveSlotConverter\
+json\
 ├── themes.json    (selected theme)
 ├── games.json     (selected game)
-└── settings.json  (Always on Top, remove-after-conversion)
+└── settings.json  (Always on Top, remove-after-conversion, update settings)
 ```
 
 Deleting this folder resets the app to its defaults.
-
-## Building from source
-
-This is a WPF (.NET Framework) project.
-
-1. Clone the repo.
-2. Open the `.sln` file in Visual Studio.
-3. Build (`Ctrl+Shift+B`) or `Debug > Start` to run it directly.
-
-No external NuGet packages are required.
 
 ## Roadmap
 

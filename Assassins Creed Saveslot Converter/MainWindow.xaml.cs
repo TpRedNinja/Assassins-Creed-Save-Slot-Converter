@@ -1,13 +1,16 @@
-﻿using Assassins_Creed_Saveslot_Converter.Setting;
-using Assassins_Creed_Saveslot_Converter.Settings;
-using Assassins_Creed_Saveslot_Converter.Converters;
+﻿using Assassins_Creed_Saveslot_Converter.Converters;
 using Assassins_Creed_Saveslot_Converter.Models;
+using Assassins_Creed_Saveslot_Converter.Setting;
+using Assassins_Creed_Saveslot_Converter.Settings;
+using Assassins_Creed_Saveslot_Converter.Updates;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.IO;
 using WinForms = System.Windows.Forms;
 
 namespace Assassins_Creed_Saveslot_Converter
@@ -50,6 +53,10 @@ namespace Assassins_Creed_Saveslot_Converter
             _appSettings = AppSettingsManager.Load();
             this.Topmost = _appSettings.AlwaysOnTop;
             AlwaysOnTopItem.IsChecked = _appSettings.AlwaysOnTop;
+            CheckForUpdatesItem.IsChecked = _appSettings.CheckForUpdatesOnStartup;
+            AutoUpdateItem.IsChecked = _appSettings.AutoUpdate;
+            if (_appSettings.CheckForUpdatesOnStartup)
+                _ = RunStartupUpdateCheckAsync();
         }
 
         private void ApplyTheme(string themeName)
@@ -262,6 +269,44 @@ namespace Assassins_Creed_Saveslot_Converter
         {
             e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
             e.Handled = true;
+        }
+
+        private void CheckForUpdatesOnStartup_Click(object sender, RoutedEventArgs e)
+        {
+            _appSettings.CheckForUpdatesOnStartup = CheckForUpdatesItem.IsChecked;
+            AppSettingsManager.Save(_appSettings);
+        }
+
+        private void AutoUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            _appSettings.AutoUpdate = AutoUpdateItem.IsChecked;
+            AppSettingsManager.Save(_appSettings);
+        }
+
+        private async Task RunStartupUpdateCheckAsync()
+        {
+            var release = await UpdateChecker.CheckForUpdateAsync();
+            if (release == null) return;
+
+            string latestVersion = release.TagName.TrimStart('v', 'V');
+
+            if (_appSettings.AutoUpdate)
+            {
+                var notifyWindow = new UpdateNotificationWindow(latestVersion) { Owner = this };
+                notifyWindow.ShowDialog();
+
+                if (notifyWindow.ProceedWithUpdate)
+                    await UpdateInstaller.InstallUpdateAsync(release, this);
+            }
+            else
+            {
+                var result = MessageBox.Show(this,
+                    $"Version {latestVersion} is available (you're on {UpdateChecker.CurrentVersion}).\n\nOpen the releases page to download it?",
+                    "Update available", MessageBoxButton.YesNo, MessageBoxImage.Information);
+
+                if (result == MessageBoxResult.Yes)
+                    Process.Start(new ProcessStartInfo(release.HtmlUrl) { UseShellExecute = true });
+            }
         }
     }
 }

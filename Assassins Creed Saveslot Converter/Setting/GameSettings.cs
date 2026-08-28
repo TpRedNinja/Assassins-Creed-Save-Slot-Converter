@@ -11,9 +11,7 @@ namespace Assassins_Creed_Saveslot_Converter.Settings
 
     public static class GameSettingsManager
     {
-        private static readonly string SettingsDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "AC2SaveSlotConverter");
+        private static readonly string SettingsDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "JsonFiles");
 
         private static readonly string SettingsPath = Path.Combine(SettingsDir, "games.json");
 
