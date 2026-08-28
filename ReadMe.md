@@ -62,10 +62,10 @@ No external NuGet packages are required.
 
 ## Roadmap
 
-- [ ] AC Brotherhood / Rogue save support
-- [ ] Unity / Syndicate save support
-- [ ] Origins save support (multiple slots + separate autosave/manual save handling — a more involved save-management model than the earlier games)
-- [ ] Odyssey save support (maybe — its save structure is more complex and hasn't been investigated yet)
+- [ ] AC Brotherhood through Rogue save support
+- [ ] Origins save support
+- [ ] Odyssey save support (maybe)
+- [ ] Valhalla onwards save support (maybe)
 
 ## Contributing
 
