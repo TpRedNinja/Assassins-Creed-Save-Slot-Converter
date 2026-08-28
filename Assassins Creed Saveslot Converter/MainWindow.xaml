@@ -1,0 +1,61 @@
+﻿<Window x:Class="Assassins_Creed_Saveslot_Converter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Assassins_Creed_Saveslot_Converter"
+        mc:Ignorable="d"
+        Title="Assassin's Creed Save Slot Converter" Height="450" Width="800"
+        Loaded="Window_Loaded">
+    <DockPanel LastChildFill="False">
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Options">
+                <MenuItem x:Name="AlwaysOnTopItem" Header="Always on Top" IsCheckable="True" Click="AlwaysOnTop_Click" />
+                <MenuItem x:Name="RemoveAfterConversionItem" Header="Remove Files From List After Conversion" IsCheckable="True" Click="RemoveAfterConversion_Click" />
+            </MenuItem>
+            <MenuItem Header="_Themes" x:Name="ThemesMenu">
+                <MenuItem x:Name="ThemeClassic" Header="Classic" IsCheckable="True" Click="ThemeMenuItem_Click" />
+                <MenuItem x:Name="ThemeDark" Header="Dark" IsCheckable="True" Click="ThemeMenuItem_Click" />
+                <MenuItem x:Name="ThemeSolarized" Header="Solarized" IsCheckable="True" Click="ThemeMenuItem_Click" />
+            </MenuItem>
+            <MenuItem Header="_Games" x:Name="GamesMenu">
+                <MenuItem x:Name="GameAC2" Header="AC2" IsCheckable="True" Click="GameMenuItem_Click" />
+                <MenuItem x:Name="GameACBRogue" Header="ACB-Rogue" IsCheckable="True" IsEnabled="False" Click="GameMenuItem_Click" />
+                <MenuItem x:Name="GameOrigins" Header="Origins" IsCheckable="True" IsEnabled="False" Click="GameMenuItem_Click" />
+            </MenuItem>
+        </Menu>
+
+        <Grid Margin="10" Width="789" Background="{DynamicResource WindowBackground}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Target slot:" VerticalAlignment="Center" Margin="0,0,10,0"
+               Foreground="{DynamicResource WindowForeground}" />
+                <RadioButton x:Name="SlotRadio1" Content="Slot 1" GroupName="TargetSlot" IsChecked="True"
+                 VerticalAlignment="Center" Margin="0,0,10,0"
+                 Foreground="{DynamicResource WindowForeground}" />
+                <RadioButton x:Name="SlotRadio2" Content="Slot 2" GroupName="TargetSlot"
+                 VerticalAlignment="Center" Margin="0,0,10,0"
+                 Foreground="{DynamicResource WindowForeground}" />
+                <RadioButton x:Name="SlotRadio3" Content="Slot 3" GroupName="TargetSlot"
+                 VerticalAlignment="Center" Margin="0,0,20,0"
+                 Foreground="{DynamicResource WindowForeground}" />
+                <Button Content="Browse..." Width="90" Height="28" Margin="0,0,10,0" Click="BrowseButton_Click" />
+                <Button Content="Remove Selected" Width="120" Height="28" Margin="0,0,10,0" Click="RemoveSelectedButton_Click" />
+                <Button Content="Convert" Width="100" Height="28" Click="ConvertButton_Click" />
+            </StackPanel>
+
+            <ListBox x:Name="FileListBox" Grid.Row="1"
+                 AllowDrop="True"
+                 SelectionMode="Extended"
+                 DragEnter="FileListBox_DragEnter"
+                 Drop="FileListBox_Drop"
+                 Background="{DynamicResource WindowBackground}"
+                 Foreground="{DynamicResource WindowForeground}"
+                 BorderBrush="{DynamicResource WindowForeground}" />
+        </Grid>
+    </DockPanel>
+</Window>

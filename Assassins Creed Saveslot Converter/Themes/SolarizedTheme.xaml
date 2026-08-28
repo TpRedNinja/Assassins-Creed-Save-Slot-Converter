@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="WindowBackgroundColor">#FF002B36</Color>
+    <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource WindowBackgroundColor}" />
+    <Color x:Key="WindowForegroundColor">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="WindowForeground" Color="{StaticResource WindowForegroundColor}" />
+
+    <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF073642" />
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource ComboBoxBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource WindowForeground}" />
+    </Style>
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Background" Value="{StaticResource ComboBoxBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource WindowForeground}" />
+    </Style>
+</ResourceDictionary>
