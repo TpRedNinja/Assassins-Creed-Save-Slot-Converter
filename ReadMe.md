@@ -6,7 +6,7 @@ Currently supports **Assassin's Creed II**. Support for other games in the serie
 
 ## What this actually does
 
-AC2 (and likely the games sharing its save format) stores which slot a save belongs to as a single digit inside the save file itself — it has nothing to do with the filename. Renaming `2.save` to `4.save` doesn't move it to a different slot, because the game never looks at the filename at all. This tool finds that digit and rewrites it, so you can freely move a save into whichever slot you actually want it in.
+AC2 (and likely the games sharing its save format) stores which slot a save belongs to as a single digit inside the save file itself — it has nothing to do with the filename. Renaming `2.save` to `4.save` doesn't move it to a different slot, because the game never looks at the filename at all. The same slot number is also stored as a value inside the save data (ACViewer reads this one), so the tool rewrites both the header digit and that value, so you can freely move a save into whichever slot you actually want it in.
 
 This was figured out through manual reverse engineering of the save format (byte-level comparison across multiple saves, cross-checking against both legitimate and pirated copies of the game) — not from any official documentation, since none exists. If a future game update changes the format, conversions may need to be re-verified.
 
