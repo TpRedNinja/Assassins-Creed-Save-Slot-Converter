@@ -23,6 +23,15 @@ namespace Assassins_Creed_Saveslot_Converter.Converters
             int markerIndex = IndexOf(data, Marker);
             if (markerIndex < 0) return -1;
 
+            // Prefer the slot value stored in the data section (what ACViewer shows as savegameid)
+            int dataSlotOffset = FindDataSlotOffset(data, markerIndex);
+            if (dataSlotOffset >= 0)
+            {
+                int value = BitConverter.ToInt32(data, dataSlotOffset);
+                if (value >= 0) return value + 1; // 0-based in the file, 1-based here
+            }
+
+            // Fall back to the header digit if the data property isn't there
             var (_, _, digitStr) = ReadDigitToken(data, markerIndex);
 
             if (int.TryParse(digitStr, out int digit))
